@@ -16,6 +16,7 @@ from pypdf.generic import NameObject, TextStringObject
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runtime-trust-kit" / "ai-reliability-commons-arc.pdf"
 LOGO = Path("/Users/bangabot/Documents/RBX-Labs/Projects/NetworkGuardian/rbx-labs/assets/branding/logos/rbx-dark.png")
+COVER_LOGO = Path("/Users/bangabot/Documents/RBX-Labs/Projects/NetworkGuardian/rbx-labs/assets/branding/logos/rbx-light.png")
 NAVY = colors.HexColor("#102B4E")
 PINE = colors.HexColor("#174936")
 ORANGE = colors.HexColor("#EC6D35")
@@ -42,6 +43,7 @@ verifier = (ROOT / "runtime-trust-kit/tests/verify-runtime-trust-kit.mjs").read_
 
 s = getSampleStyleSheet()
 s.add(ParagraphStyle("cover_eyebrow", parent=s["Normal"], fontName="Helvetica-Bold", fontSize=10, leading=13, textColor=ORANGE, alignment=TA_CENTER, spaceAfter=18))
+s.add(ParagraphStyle("cover_brand", parent=s["Normal"], fontName="Helvetica-Bold", fontSize=14, leading=17, textColor=colors.white, alignment=TA_CENTER, spaceAfter=18, tracking=1.2))
 s.add(ParagraphStyle("cover_title", parent=s["Title"], fontName="Helvetica-Bold", fontSize=34, leading=38, textColor=colors.white, alignment=TA_CENTER, spaceAfter=16))
 s.add(ParagraphStyle("cover_sub", parent=s["Normal"], fontSize=15, leading=21, textColor=colors.HexColor("#E4EEF1"), alignment=TA_CENTER, spaceAfter=18))
 s.add(ParagraphStyle("cover_meta", parent=s["Normal"], fontName="Courier", fontSize=8.5, leading=12, textColor=colors.HexColor("#B8CDD2"), alignment=TA_CENTER))
@@ -118,7 +120,7 @@ def frame(canvas, doc):
     canvas.restoreState()
 
 story = [Spacer(1, 1.05*inch)]
-if LOGO.exists(): story += [Image(str(LOGO), width=.8*inch, height=.8*inch, hAlign="CENTER"), Spacer(1, .28*inch)]
+if COVER_LOGO.exists(): story += [Image(str(COVER_LOGO), width=.8*inch, height=.8*inch, hAlign="CENTER"), r("RBX LABS", "cover_brand")]
 story += [r("RBX LABS · PROFESSIONAL TRANSFER EDITION", "cover_eyebrow"), r("AI Reliability Commons (ARC)", "cover_title"), r("The Runtime Trust Kit: a practical, framework-neutral contract for making AI workflow behaviour inspectable, bounded, and repairable after deployment.", "cover_sub"), Spacer(1, .18*inch), r("Prepared for FOSSY 2026 · All Things Open 2026", "cover_meta"), Spacer(1, 2.2*inch), box("A print-ready reference for the policy, signals, traces, evaluation, verifier, and threat boundaries that make a runtime failure useful.", colors.HexColor("#173A58"), "cover_callout"), PageBreak()]
 story += [p("Contents", "h1x"), HRFlowable(width="100%", thickness=1, color=LINE, spaceAfter=14)]
 story += [p(x, "toc") for x in ["01  Executive Overview ........................................ 3", "02  Operating Model ........................................... 4", "03  Quick Start ................................................ 5", "04  Policy And Authority Boundaries .......................... 6", "05  Worked Example: Feature X And The 4.2 Migration .......... 7", "06  Evaluation Contract ...................................... 8", "07  Trace Comparison .......................................... 9", "08  Threat Model And Boundaries ............................. 10", "09  Adoption Checklist ....................................... 11", "10  Source Appendix .......................................... 12"]]
