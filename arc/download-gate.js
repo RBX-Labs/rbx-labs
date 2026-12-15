@@ -2,7 +2,7 @@
   const dialog = document.querySelector('#download-dialog');
   const form = document.querySelector('#download-form');
   const status = document.querySelector('#download-form-status');
-  const endpoint = 'https://betweenus-moments.isekainormie.chatgpt.site/api/arc-download';
+  const endpoint = 'https://rbx-labs-arc-submissions.isekainormie.chatgpt.site/api/arc-download';
   const downloadUrl = 'ai-reliability-commons-arc.pdf';
   let lastTrigger = null;
 
